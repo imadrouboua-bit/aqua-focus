@@ -1,0 +1,818 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Outfit:wght@200;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  overscroll-behavior: none;
+}
+
+:root {
+  --color-bg: 11 19 43;        /* Deep Blue #0B132B */
+  --color-primary: 72 202 228; /* Bioluminescent Aqua #48CAE4 */
+  --color-secondary: 255 112 166; /* Coral Pink #FF70A6 */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; }
+
+@layer base {
+  body {
+    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    color: #EAF6FB;
+    background-color: rgb(var(--color-bg));
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ============================================================
+   Ocean themes — every surface below reads these variables, so
+   one data-theme attribute repaints the whole app.
+   Values are space-separated rgb triplets.
+   ============================================================ */
+:root,
+html[data-theme='cyan'] {
+  --color-bg: 11 19 43;
+  --color-primary: 72 202 228;
+  --color-secondary: 255 112 166;
+
+  --tone-tint-1: 72 202 228;      /* upper radial wash */
+  --tone-tint-2: 255 112 166;     /* lower radial wash */
+  --tone-water-1: 11 19 43;       /* page gradient stops */
+  --tone-water-2: 16 26 56;
+  --tone-water-3: 19 28 58;
+  --tone-disc-1: 18 34 74;        /* timer inner disc */
+  --tone-disc-2: 14 26 59;
+  --tone-disc-3: 28 37 65;
+  --tone-bar: 10 17 40;           /* top bar / nav glass */
+  --tone-rim: 160 220 245;        /* hairline rims */
+  --tone-ink: #9DEEF8;            /* glow-cyan ink */
+  --tone-ink-mint: #AFFFE6;
+  --tone-ink-coral: #FFA6C9;
+  --tone-ink-gold: #FFE6A8;
+  --tone-digit-1: #F4FEFF;
+  --tone-digit-2: #ADFFF0;
+  --tone-digit-3: #56D7EA;
+  --tone-digit-4: #7CF5D2;
+  --neon-cyan: 72 202 228;
+  --neon-mint: 124 245 210;
+  --neon-coral: 255 112 166;
+  --neon-gold: 255 209 102;
+}
+
+/* Deep Aurora — northern-lights green over deep violet */
+html[data-theme='aurora'] {
+  --color-bg: 7 10 28;
+  --color-primary: 110 247 192;
+  --color-secondary: 167 139 255;
+
+  --tone-tint-1: 110 247 192;
+  --tone-tint-2: 167 139 255;
+  --tone-water-1: 7 10 28;
+  --tone-water-2: 11 16 48;
+  --tone-water-3: 20 16 67;
+  --tone-disc-1: 16 22 62;
+  --tone-disc-2: 12 15 46;
+  --tone-disc-3: 26 21 72;
+  --tone-bar: 8 11 30;
+  --tone-rim: 176 206 236;
+  --tone-ink: #B6FFDC;
+  --tone-ink-mint: #C8FFE8;
+  --tone-ink-coral: #D9C7FF;
+  --tone-ink-gold: #FFE6A8;
+  --tone-digit-1: #F2FFFA;
+  --tone-digit-2: #A7FFD4;
+  --tone-digit-3: #5BF0B0;
+  --tone-digit-4: #A78BFF;
+  --neon-cyan: 110 247 192;
+  --neon-mint: 140 255 208;
+  --neon-coral: 167 139 255;
+  --neon-gold: 255 214 128;
+}
+
+/* Sunken Shipwreck — antique gold, rust coral, treasure warmth */
+html[data-theme='shipwreck'] {
+  --color-bg: 22 16 11;
+  --color-primary: 232 183 90;
+  --color-secondary: 214 106 79;
+
+  --tone-tint-1: 232 183 90;
+  --tone-tint-2: 214 106 79;
+  --tone-water-1: 22 16 11;
+  --tone-water-2: 34 24 18;
+  --tone-water-3: 46 33 23;
+  --tone-disc-1: 52 36 22;
+  --tone-disc-2: 34 24 17;
+  --tone-disc-3: 60 42 26;
+  --tone-bar: 20 14 10;
+  --tone-rim: 235 205 170;
+  --tone-ink: #FFE0A8;
+  --tone-ink-mint: #C9E8B0;
+  --tone-ink-coral: #F0B49A;
+  --tone-ink-gold: #FFE6A8;
+  --tone-digit-1: #FFF9EC;
+  --tone-digit-2: #FFE3B0;
+  --tone-digit-3: #E8B75A;
+  --tone-digit-4: #D66A4F;
+  --neon-cyan: 232 183 90;
+  --neon-mint: 201 232 176;
+  --neon-coral: 214 106 79;
+  --neon-gold: 255 209 102;
+}
+
+/* Abyssal Gold — obsidian dark, radiant gold */
+html[data-theme='abyssGold'] {
+  --color-bg: 6 7 10;
+  --color-primary: 255 209 102;
+  --color-secondary: 255 154 60;
+
+  --tone-tint-1: 255 209 102;
+  --tone-tint-2: 255 154 60;
+  --tone-water-1: 5 6 10;
+  --tone-water-2: 10 12 18;
+  --tone-water-3: 16 18 26;
+  --tone-disc-1: 18 18 22;
+  --tone-disc-2: 9 10 14;
+  --tone-disc-3: 24 23 24;
+  --tone-bar: 7 8 12;
+  --tone-rim: 224 214 196;
+  --tone-ink: #FFE9A8;
+  --tone-ink-mint: #FFEFC2;
+  --tone-ink-coral: #FFC38F;
+  --tone-ink-gold: #FFE6A8;
+  --tone-digit-1: #FFFFFF;
+  --tone-digit-2: #FFE9A8;
+  --tone-digit-3: #FFD166;
+  --tone-digit-4: #FF9A3C;
+  --neon-cyan: 255 209 102;
+  --neon-mint: 255 239 194;
+  --neon-coral: 255 154 60;
+  --neon-gold: 255 209 102;
+}
+
+/* ---------- Ocean atmosphere ---------- */
+.ocean-bg {
+  background-color: rgb(var(--tone-water-1));
+  background-image:
+    radial-gradient(110% 70% at 15% -10%, rgb(var(--tone-tint-1) / 0.18) 0%, rgb(var(--tone-tint-1) / 0) 55%),
+    radial-gradient(90% 60% at 90% 105%, rgb(var(--tone-tint-2) / 0.14) 0%, rgb(var(--tone-tint-2) / 0) 60%),
+    linear-gradient(180deg, rgb(var(--tone-water-1)) 0%, rgb(var(--tone-water-2)) 42%, rgb(var(--tone-water-3)) 100%);
+  transition: background-color 0.6s ease;
+}
+
+.ocean-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.35;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+/* themed chrome bars */
+.bar-top { background-color: rgb(var(--tone-bar) / 0.55); }
+.bar-side { background-color: rgb(var(--tone-bar) / 0.4); }
+.bar-nav { background-color: rgb(var(--tone-bar) / 0.9); }
+.panel-head { background-color: rgb(var(--tone-water-2) / 0.85); }
+.timer-disc {
+  background: linear-gradient(180deg,
+    rgb(var(--tone-disc-1) / 0.72) 0%,
+    rgb(var(--tone-disc-2) / 0.62) 52%,
+    rgb(var(--tone-disc-3) / 0.86) 100%);
+}
+
+.font-display { font-family: 'Fraunces', ui-serif, Georgia, serif; font-optical-sizing: auto; }
+
+/* the basin's water column follows the theme */
+.reef-water {
+  background: linear-gradient(180deg,
+    rgb(var(--tone-water-1)) 0%,
+    rgb(var(--tone-water-2)) 32%,
+    rgb(var(--tone-disc-1)) 58%,
+    rgb(var(--tone-water-3)) 80%,
+    rgb(var(--tone-water-1)) 100%);
+}
+
+/* theme-aware ambient washes (page + landscape card) */
+.ambient-radial {
+  background: radial-gradient(65% 50% at 50% 42%, rgb(var(--color-primary) / 0.16), transparent 72%);
+}
+.land-radial {
+  background: radial-gradient(circle at 50% 75%, rgb(var(--color-primary) / 0.22), transparent 65%);
+}
+
+.tabnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- Bioluminescent glow system ---------- */
+/* neon cyan · bioluminescent mint · coral pink · radiant gold */
+/* luminous numerals / titles — soft halo, still legible on the dark ground */
+.glow-cyan {
+  color: var(--tone-ink);
+  text-shadow: 0 0 9px rgb(var(--neon-cyan) / 0.55), 0 0 26px rgb(var(--neon-cyan) / 0.3);
+}
+.glow-mint {
+  color: var(--tone-ink-mint);
+  text-shadow: 0 0 9px rgb(var(--neon-mint) / 0.5), 0 0 26px rgb(var(--neon-mint) / 0.26);
+}
+.glow-coral {
+  color: var(--tone-ink-coral);
+  text-shadow: 0 0 9px rgb(var(--neon-coral) / 0.55), 0 0 26px rgb(var(--neon-coral) / 0.28);
+}
+.glow-gold {
+  color: var(--tone-ink-gold);
+  text-shadow: 0 0 9px rgb(var(--neon-gold) / 0.55), 0 0 26px rgb(var(--neon-gold) / 0.28);
+}
+
+/* the big timer readout — solid luminous glyphs under a layered neon bloom.
+   Deliberately NOT gradient-clipped text: background-clip:text together with a
+   filter can render the glyphs fully invisible on some engines, and the
+   countdown must be readable at all times on every theme. */
+.neon-digits {
+  color: var(--tone-digit-1);
+  -webkit-text-fill-color: var(--tone-digit-1);
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 10px rgb(var(--color-primary) / 0.85),
+    0 0 24px rgb(var(--color-primary) / 0.52),
+    0 0 46px rgb(var(--color-primary) / 0.3),
+    0 2px 22px rgb(var(--tone-water-1) / 0.85);
+}
+
+/* soft dark halo under the countdown so the digits keep contrast even when the
+   coral behind them is at full saturation */
+.digit-scrim {
+  background: radial-gradient(64% 50% at 50% 48%,
+    rgb(var(--tone-water-1) / 0.66) 0%,
+    rgb(var(--tone-water-1) / 0.4) 48%,
+    rgb(var(--tone-water-1) / 0) 82%);
+}
+
+/* section / page titles with a mint-cyan aura */
+.neon-title {
+  color: #F2FCFF;
+  text-shadow: 0 0 16px rgb(var(--color-primary) / 0.35), 0 0 42px rgb(var(--neon-mint) / 0.16);
+}
+
+/* primary action — glowing edge + bloom underneath */
+.btn-neon {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 1px rgb(var(--color-primary) / 0.45),
+    0 0 24px -4px rgb(var(--color-primary) / 0.9),
+    0 16px 38px -14px rgb(var(--color-primary) / 0.85);
+}
+
+/* active tab / selected pill / current badge */
+.is-glow-cyan {
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--color-primary) / 0.4),
+    0 0 20px -5px rgb(var(--color-primary) / 0.85);
+}
+.badge-glow-gold {
+  box-shadow: 0 0 0 1px rgb(var(--neon-gold) / 0.35) inset, 0 0 16px -4px rgb(var(--neon-gold) / 0.7);
+}
+.badge-glow-mint {
+  box-shadow: 0 0 0 1px rgb(var(--neon-mint) / 0.3) inset, 0 0 16px -5px rgb(var(--neon-mint) / 0.6);
+}
+
+/* glass cards get a faint luminous rim so the hierarchy reads at a glance */
+.card-glow {
+  box-shadow:
+    0 18px 44px -26px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 26px -18px rgb(var(--color-primary) / 0.55);
+}
+
+/* ---------- Glass panels ---------- */
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.028) 100%);
+  border: 1px solid rgb(var(--tone-rim) / 0.14);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-soft {
+  background: rgb(var(--tone-water-3) / 0.55);
+  border: 1px solid rgb(var(--tone-rim) / 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hairline { border-color: rgb(var(--tone-rim) / 0.12); }
+
+/* ---------- Theme store ---------- */
+.theme-card {
+  box-shadow:
+    0 18px 44px -30px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgb(var(--card-accent) / 0.28),
+    0 0 30px -16px rgb(var(--card-accent) / 0.7);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.theme-card:hover { transform: translateY(-2px); }
+.theme-card[data-active='true'] {
+  box-shadow:
+    0 18px 44px -30px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 1.5px rgb(var(--card-accent) / 0.8),
+    0 0 46px -12px rgb(var(--card-accent) / 0.9);
+}
+.theme-art {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.theme-active-ring {
+  box-shadow: 0 0 0 1px rgb(var(--card-accent) / 0.55), 0 0 22px -6px rgb(var(--card-accent) / 0.9);
+}
+
+/* ---------- Motion ---------- */
+@keyframes bubbleRise {
+  0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+  12%  { opacity: 0.85; }
+  80%  { opacity: 0.5; }
+  100% { transform: translateY(-118%) scale(1.1); opacity: 0; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50%      { transform: scale(1.07); opacity: 0.9; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(10px, -8px, 0); }
+}
+
+@keyframes sheen {
+  0%   { background-position: -180% 0; }
+  100% { background-position: 280% 0; }
+}
+
+/* ---------- Personal reef basin ---------- */
+@keyframes reefFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.4deg); }
+  50%      { transform: translate3d(5px, -11px, 0) rotate(1.6deg); }
+}
+
+@keyframes reefSwim {
+  0%   { transform: translate3d(-10px, 2px, 0) rotate(-2deg); }
+  50%  { transform: translate3d(10px, -9px, 0) rotate(2.5deg); }
+  100% { transform: translate3d(-10px, 2px, 0) rotate(-2deg); }
+}
+
+@keyframes reefSway {
+  0%, 100% { transform: rotate(-2.6deg) translateX(-2px); }
+  50%      { transform: rotate(2.6deg) translateX(2px); }
+}
+
+@keyframes reefCaustic {
+  0%, 100% { opacity: 0.32; transform: translateX(-2%) skewX(-4deg); }
+  50%      { opacity: 0.6; transform: translateX(2%) skewX(4deg); }
+}
+
+@keyframes reefGlowPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50%      { opacity: 0.75; transform: scale(1.06); }
+}
+
+.reef-float { animation: reefFloat 7.5s ease-in-out infinite; }
+.reef-swim  { animation: reefSwim 11s ease-in-out infinite; }
+.reef-sway  { animation: reefSway 6.5s ease-in-out infinite; transform-origin: bottom center; }
+.reef-caustic { animation: reefCaustic 13s ease-in-out infinite; }
+.reef-pulse { animation: reefGlowPulse 5.5s ease-in-out infinite; }
+
+/* a creature you can tap: skip the float while the pop-up is open */
+.reef-creature {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+.reef-creature:hover,
+.reef-creature:focus-visible { transform: scale(1.14); filter: brightness(1.18); outline: none; }
+.reef-creature:hover .reef-halo,
+.reef-creature:focus-visible .reef-halo { opacity: 0.95; }
+
+.anim-rise   { animation: bubbleRise linear infinite; }
+.anim-spin   { animation: spinSlow 26s linear infinite; }
+.anim-breathe{ animation: breathe 7s ease-in-out infinite; }
+.anim-drift  { animation: drift 12s ease-in-out infinite; }
+.anim-fadeup { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.sheen {
+  background-image: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+  background-size: 220% 100%;
+  animation: sheen 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-spin, .anim-breathe, .anim-drift, .anim-fadeup, .sheen,
+  .reef-float, .reef-swim, .reef-sway, .reef-caustic, .reef-pulse,
+  .pet-idle, .pet-focus, .pet-burst, .pet-halo { animation: none !important; }
+}
+
+/* range input (ambient volume) */
+input[type='range'].aqua-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--tone-rim) / 0.2);
+  outline: none;
+}
+input[type='range'].aqua-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: rgb(var(--color-primary));
+  box-shadow: 0 0 12px rgb(var(--color-primary) / 0.8);
+  cursor: pointer;
+}
+input[type='range'].aqua-range::-moz-range-thumb {
+  width: 16px; height: 16px; border: none; border-radius: 50%;
+  background: rgb(var(--color-primary));
+  box-shadow: 0 0 12px rgb(var(--color-primary) / 0.8);
+  cursor: pointer;
+}
+
+/* ---------- Reef companion (Leo) ---------- */
+@keyframes petBob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50%      { transform: translate3d(2px, -7px, 0) rotate(2.5deg); }
+}
+@keyframes petSwim {
+  0%, 100% { transform: translate3d(-4px, -1px, 0) rotate(-1.5deg); }
+  50%      { transform: translate3d(5px, -6px, 0) rotate(2deg); }
+}
+@keyframes petBurst {
+  0%   { opacity: 0; transform: scale(0.55); }
+  35%  { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+@keyframes petHalo {
+  0%, 100% { opacity: 0.5; transform: scale(0.94); }
+  50%      { opacity: 0.92; transform: scale(1.07); }
+}
+
+.pet-idle  { animation: petBob 4.4s ease-in-out infinite; }
+.pet-focus { animation: petSwim 2.6s ease-in-out infinite; }
+.pet-burst { animation: petBurst 1.5s ease-out infinite; }
+.pet-halo  { animation: petHalo 3.6s ease-in-out infinite; }
+
+.pet-card {
+  box-shadow:
+    0 16px 38px -26px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 30px -14px rgb(var(--color-primary) / 0.7);
+}
+
+/* ---------- Strict lockdown (coral-pink warning neon) ---------- */
+.lockdown-banner {
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--color-secondary) / 0.24),
+    0 0 28px -12px rgb(var(--color-secondary) / 0.8);
+}
+
+.lockdown-toast {
+  box-shadow:
+    0 0 0 1px rgb(var(--color-secondary) / 0.35),
+    0 0 36px -8px rgb(var(--color-secondary) / 0.8),
+    0 22px 44px -26px #000;
+}
+
+.stray-card {
+  box-shadow:
+    0 0 0 1px rgb(var(--color-secondary) / 0.45),
+    0 0 64px -10px rgb(var(--color-secondary) / 0.75),
+    0 34px 70px -34px #000;
+}
+
+.stray-halo {
+  box-shadow:
+    0 0 0 1px rgb(var(--color-secondary) / 0.5),
+    0 0 28px -2px rgb(var(--color-secondary) / 0.9);
+  animation: breathe 2.8s ease-in-out infinite;
+}
+
+@keyframes lockdownPulse {
+  0%, 100% { opacity: 0.75; }
+  50%      { opacity: 1; }
+}
+
+/* ---------- Deep Dive Strict Mode (glowing guard) ---------- */
+/* the toggle pill: a dim glass row that lights up when the dive is armed */
+.strict-arm {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 24px -16px rgb(var(--color-primary) / 0.8);
+}
+
+.strict-arm--on {
+  border-color: rgb(var(--color-primary) / 0.55);
+  background:
+    linear-gradient(180deg, rgb(var(--color-primary) / 0.14), rgb(var(--color-primary) / 0.04));
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--color-primary) / 0.22),
+    0 0 32px -12px rgb(var(--color-primary) / 0.85);
+}
+
+/* the banner that greets a returning diver — pulses so it cannot be missed */
+.strict-return {
+  position: relative;
+}
+
+.strict-return::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: strictPulse 1.9s ease-in-out infinite;
+}
+
+.strict-return--grace {
+  border-color: rgb(var(--color-primary) / 0.5);
+  background: linear-gradient(180deg, rgb(var(--color-primary) / 0.15), rgb(var(--color-primary) / 0.04));
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--color-primary) / 0.18),
+    0 0 40px -14px rgb(var(--color-primary) / 0.95);
+}
+
+.strict-return--grace::after {
+  box-shadow: inset 0 0 0 1px rgb(var(--color-primary) / 0.4);
+}
+
+.strict-return--fail {
+  border-color: rgb(var(--color-secondary) / 0.6);
+  background: linear-gradient(180deg, rgb(var(--color-secondary) / 0.18), rgb(var(--color-secondary) / 0.05));
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--color-secondary) / 0.24),
+    0 0 44px -12px rgb(var(--color-secondary) / 0.95);
+}
+
+.strict-return--fail::after {
+  box-shadow: inset 0 0 0 1px rgb(var(--color-secondary) / 0.5);
+}
+
+.strict-halo {
+  animation: lockdownPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes strictPulse {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 1; }
+}
+
+/* motion is decoration here — colour and wording carry the state */
+@media (prefers-reduced-motion: reduce) {
+  .strict-return::after,
+  .strict-halo {
+    animation: none;
+  }
+}
+
+/* ---------- Language scripts ---------- */
+/* Arabic and Japanese need their own faces — Outfit/Fraunces have no glyphs */
+html[lang='ar'] body,
+html[lang='ar'] .font-display {
+  font-family: 'Noto Sans Arabic', 'Outfit', ui-sans-serif, sans-serif;
+}
+html[lang='ja'] body,
+html[lang='ja'] .font-display {
+  font-family: 'Noto Sans JP', 'Outfit', ui-sans-serif, sans-serif;
+}
+/* Latin-style wide tracking looks broken in these scripts */
+html[lang='ar'] [class*='tracking-'] { letter-spacing: 0.03em !important; }
+html[lang='ja'] [class*='tracking-'] { letter-spacing: 0.08em !important; }
+
+/* ---------- RTL ---------- */
+.sidebar-edge { border-right: 1px solid rgb(var(--tone-rim) / 0.07); }
+[dir='rtl'] .sidebar-edge {
+  border-right: 0;
+  border-left: 1px solid rgb(var(--tone-rim) / 0.07);
+}
+[dir='rtl'] .text-left { text-align: right; }
+[dir='rtl'] .text-right { text-align: left; }
+[dir='rtl'] input[type='range'].aqua-range { direction: rtl; }
+
+/* ---------- Premium (luxury gold) ---------- */
+.premium-card {
+  background:
+    radial-gradient(120% 130% at 0% 0%, rgba(255, 209, 102, 0.18), transparent 58%),
+    linear-gradient(165deg, rgba(28, 23, 12, 0.94), rgba(10, 12, 22, 0.95));
+  border: 1px solid rgb(var(--neon-gold) / 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 42px -22px rgb(var(--neon-gold) / 0.85);
+}
+.premium-shine {
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 236, 180, 0.2) 48%, transparent 66%);
+  transform: translateX(-120%);
+  animation: premiumSheen 7s ease-in-out infinite;
+}
+@keyframes premiumSheen {
+  0%, 62%   { transform: translateX(-120%); }
+  86%, 100% { transform: translateX(120%); }
+}
+[dir='rtl'] .premium-shine { animation-direction: reverse; }
+
+/* ---------- Achievement frames (a claimed badge keeps its glow) ---------- */
+.ach-frame-cyan {
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--color-primary) / 0.6),
+    0 0 22px -6px rgb(var(--color-primary) / 0.95);
+}
+.ach-frame-mint {
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--neon-mint) / 0.6),
+    0 0 22px -6px rgb(var(--neon-mint) / 0.9);
+}
+.ach-frame-coral {
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--color-secondary) / 0.6),
+    0 0 22px -6px rgb(var(--color-secondary) / 0.9);
+}
+.ach-frame-gold {
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--neon-gold) / 0.65),
+    0 0 22px -6px rgb(var(--neon-gold) / 0.95);
+}
+
+/* ---------- Daily quest claim: floating gold particles ---------- */
+@keyframes questGoldRise {
+  0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.55); }
+  18%  { opacity: 1; }
+  70%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(var(--drift, 0px), -82px, 0) scale(1.05); }
+}
+
+.quest-particle {
+  position: absolute;
+  bottom: 0.85rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, #FFF8E1, #FFD166 62%, rgba(255, 209, 102, 0.25));
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.9);
+  animation: questGoldRise 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quest-particle { animation: none !important; opacity: 0; }
+}
+
+/* ---------- Achievement claim: floating gold + cyan bubbles ---------- */
+@keyframes achBubbleFloat {
+  0%   { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.45); }
+  20%  { opacity: 1; }
+  68%  { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(var(--drift, 0px), -104px, 0) scale(1.1); }
+}
+
+.ach-bubble {
+  position: absolute;
+  bottom: 0.6rem;
+  border-radius: 999px;
+  animation: achBubbleFloat 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+.ach-bubble-gold {
+  background: radial-gradient(circle at 32% 30%, #fff8e1, #ffd166 60%, rgba(255, 209, 102, 0.22));
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.85);
+}
+.ach-bubble-cyan {
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255, 255, 255, 0.95),
+    rgb(var(--color-primary)) 60%,
+    rgb(var(--color-primary) / 0.22)
+  );
+  box-shadow: 0 0 10px rgb(var(--color-primary) / 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ach-bubble { animation: none !important; opacity: 0; }
+}
+
+/* ============================================================
+   Deep Sea Study Pods — the shared dive room
+   ============================================================ */
+.pod-basin {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgb(var(--color-primary) / 0.10), transparent 72%),
+    linear-gradient(180deg, rgb(var(--tone-water-2) / 0.55), rgb(var(--tone-water-1) / 0.85));
+  border: 1px solid rgb(var(--tone-rim) / 0.10);
+  box-shadow: inset 0 1px 0 rgb(var(--tone-rim) / 0.06);
+}
+
+.pod-diver {
+  background: rgb(var(--color-primary) / 0.05);
+  border: 1px solid rgb(var(--color-primary) / 0.12);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.pod-diver:hover { border-color: rgb(var(--color-primary) / 0.34); }
+
+.pod-avatar {
+  background: radial-gradient(circle at 40% 34%, rgb(var(--color-primary) / 0.34), rgb(var(--color-bg) / 0.92));
+  border: 1px solid rgb(var(--color-primary) / 0.32);
+}
+
+.pod-row {
+  border: 1px solid rgb(var(--tone-rim) / 0.10);
+  background: rgb(var(--tone-water-2) / 0.42);
+}
+.pod-row:hover {
+  border-color: rgb(var(--color-primary) / 0.40);
+  background: rgb(var(--color-primary) / 0.08);
+}
+
+.pod-react {
+  border: 1px solid rgb(var(--tone-rim) / 0.12);
+  background: rgb(var(--tone-water-2) / 0.55);
+}
+.pod-react:hover {
+  border-color: rgb(var(--color-primary) / 0.45);
+  background: rgb(var(--color-primary) / 0.10);
+  box-shadow: 0 0 18px -6px rgb(var(--color-primary) / 0.8);
+}
+
+@keyframes podLive {
+  0%, 100% { opacity: 0.45; transform: scale(0.82); }
+  50%      { opacity: 1;    transform: scale(1.16); }
+}
+.pod-live { animation: podLive 2.2s ease-in-out infinite; }
+
+@keyframes podSticker {
+  0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.85); }
+  16%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  74%  { opacity: 1; transform: translate3d(0, -34px, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, -58px, 0) scale(0.95); }
+}
+.pod-sticker {
+  animation: podSticker 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pod-live { animation: none; }
+  .pod-sticker {
+    animation: none !important;
+    transform: translate3d(0, -18px, 0);
+  }
+}
+
+/* ---------- Smart Review: the 3D flip ---------- */
+/* both faces are painted on the same box; the inner element rotates and the
+   hidden face is kept from bleeding through by backface-visibility */
+.flip-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+.flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+}
+.flip-back {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* the reviewed card's rim picks up the active theme */
+.fc-rim {
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--color-primary) / 0.35),
+    0 26px 60px -34px rgba(0, 0, 0, 0.96),
+    0 0 40px -22px rgb(var(--color-primary) / 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; }
+}
