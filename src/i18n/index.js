@@ -12,6 +12,7 @@ import { ROOM_STRINGS } from './rooms'
 import { DEEP_STRINGS } from './deep'
 import { FLASHCARD_STRINGS } from './flashcards'
 import { STRICT_STRINGS } from './strict'
+import { AD_STRINGS } from './ads'
 
 export const DEFAULT_LANG = 'en'
 
@@ -28,8 +29,8 @@ export const LANGUAGES = [
 // the premium tier's strings live in their own file and are merged in here,
 // so every new key exists in all seven languages from one edit
 const BUNDLES = {
-  en: { ...en, ...PREMIUM_STRINGS.en, ...ACHIEVEMENT_STRINGS.en, ...SYNC_STRINGS.en, ...ROOM_STRINGS.en, ...DEEP_STRINGS.en, ...FLASHCARD_STRINGS.en, ...STRICT_STRINGS.en },
-  ar: { ...ar, ...PREMIUM_STRINGS.ar, ...ACHIEVEMENT_STRINGS.ar, ...SYNC_STRINGS.ar, ...ROOM_STRINGS.ar, ...DEEP_STRINGS.ar, ...FLASHCARD_STRINGS.ar, ...STRICT_STRINGS.ar },
+  en: { ...en, ...PREMIUM_STRINGS.en, ...ACHIEVEMENT_STRINGS.en, ...SYNC_STRINGS.en, ...ROOM_STRINGS.en, ...DEEP_STRINGS.en, ...FLASHCARD_STRINGS.en, ...STRICT_STRINGS.en, ...AD_STRINGS.en },
+  ar: { ...ar, ...PREMIUM_STRINGS.ar, ...ACHIEVEMENT_STRINGS.ar, ...SYNC_STRINGS.ar, ...ROOM_STRINGS.ar, ...DEEP_STRINGS.ar, ...FLASHCARD_STRINGS.ar, ...STRICT_STRINGS.ar, ...AD_STRINGS.ar },
   fr: { ...fr, ...PREMIUM_STRINGS.fr, ...ACHIEVEMENT_STRINGS.fr, ...SYNC_STRINGS.fr, ...ROOM_STRINGS.fr, ...DEEP_STRINGS.fr, ...FLASHCARD_STRINGS.fr, ...STRICT_STRINGS.fr },
   es: { ...es, ...PREMIUM_STRINGS.es, ...ACHIEVEMENT_STRINGS.es, ...SYNC_STRINGS.es, ...ROOM_STRINGS.es, ...DEEP_STRINGS.es, ...FLASHCARD_STRINGS.es, ...STRICT_STRINGS.es },
   de: { ...de, ...PREMIUM_STRINGS.de, ...ACHIEVEMENT_STRINGS.de, ...SYNC_STRINGS.de, ...ROOM_STRINGS.de, ...DEEP_STRINGS.de, ...FLASHCARD_STRINGS.de, ...STRICT_STRINGS.de },

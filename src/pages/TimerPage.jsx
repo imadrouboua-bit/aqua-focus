@@ -11,6 +11,7 @@ import ReefCompanion from '../components/ReefCompanion'
 import DailyQuests from '../components/DailyQuests'
 import AnalyticsModal from '../components/AnalyticsModal'
 import PremiumModal from '../components/PremiumModal'
+import AdBanner from '../components/AdBanner'
 import { useAqua, RESTORE_GOAL, PEARLS_PER_SESSION, STRICT_BONUS, STRICT_GRACE_MS } from '../hooks/useAqua'
 import { useI18n } from '../hooks/useI18n'
 import { useZen } from '../hooks/useZen'
@@ -826,6 +827,16 @@ export default function TimerPage() {
               </button>
             </div>
 
+            {/* the free tier's quiet sponsor card — only on a landed dive,
+                never while a clock runs or Deep Dive strict mode is armed */}
+            {completed && !deepArmed && (
+              <AdBanner
+                variant="card"
+                slot="session-complete"
+                onUpgrade={() => setPremiumOpen(true)}
+              />
+            )}
+
             {/* restoration progress */}
             <div className="mx-auto mt-5 max-w-md">
               <div className="mb-2 flex items-end justify-between gap-3 text-[11px]">
@@ -998,6 +1009,17 @@ export default function TimerPage() {
             </div>
           </aside>
         </div>
+
+        {/* the free tier's slim sponsor bar — the last thing on the dashboard,
+            held back mid-dive, in Deep Dive mode, and on a landed dive (the
+            session-complete card owns that moment) */}
+        {!running && !deepArmed && !completed && (
+          <AdBanner
+            variant="bar"
+            slot="dashboard-bottom"
+            onUpgrade={() => setPremiumOpen(true)}
+          />
+        )}
       </div>
 
       {/* straying from the reef — strict mode only */}
