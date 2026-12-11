@@ -9,6 +9,7 @@ import { AquaProvider, useAqua } from './hooks/useAqua'
 import { ZenProvider, useZen } from './hooks/useZen'
 import { LockdownProvider, useLockdown } from './hooks/useLockdown'
 import SettingsModal from './components/SettingsModal'
+import AdBanner from './components/AdBanner'
 import LanguageModal from './components/LanguageModal'
 import ThemeStore from './components/ThemeStore'
 import PremiumModal from './components/PremiumModal'
@@ -88,10 +89,10 @@ function TopBar({ onOpenSettings, onOpenLanguage }) {
   )
 }
 
-function SideNav() {
+function SideNav({ onOpenPremium }) {
   const { level, levelProgress } = useAqua()
   const { t } = useI18n()
-  const { locked, flash } = useLockdown()
+  const { locked, diving, flash } = useLockdown()
 
   // strict lockdown: the reef holds the user on the timer until the dive ends
   const guard = (event) => {
@@ -101,7 +102,7 @@ function SideNav() {
     flash(t('lockdown.engaged'), t('lockdown.navBlocked'))
   }
   return (
-    <aside className="bar-side hidden w-60 shrink-0 flex-col gap-2 sidebar-edge px-4 py-6 md:flex">
+    <aside className="bar-side hidden w-60 shrink-0 flex-col gap-2 overflow-y-auto overscroll-contain sidebar-edge px-4 py-6 md:flex">
       <div className="mb-4 px-2">
         <div className="neon-title font-display text-2xl tracking-tight">
           Aqua<span className="glow-cyan">Focus</span>
@@ -138,7 +139,7 @@ function SideNav() {
         ))}
       </nav>
 
-      <div className="mt-auto glass card-glow rounded-3xl p-4">
+      <div className="glass card-glow mt-auto shrink-0 rounded-3xl p-4">
         <p className="text-[10px] uppercase tracking-[0.22em] text-cyan-50/40">{t('level.title')}</p>
         <p className="mt-1 font-display text-base text-white">
           {t('level.label', { n: level.level })}
@@ -153,6 +154,18 @@ function SideNav() {
           {t('level.toNext', { n: Math.round(levelProgress * 100) })}
         </p>
       </div>
+
+      {/* the free tier's sponsor card — the sidebar's last resident. It folds
+          away while a countdown runs, Deep Dive is armed, or zen hides the
+          chrome; premium users never see it at all */}
+      {!diving && (
+        <AdBanner
+          variant="card"
+          slot="sidebar-bottom"
+          className="mt-2"
+          onUpgrade={onOpenPremium}
+        />
+      )}
     </aside>
   )
 }
@@ -274,7 +287,7 @@ function Shell() {
         <ThemeApplier />
         <LockdownBanner />
         <div className="relative z-10 flex h-full w-full">
-          {!zen && <SideNav />}
+          {!zen && <SideNav onOpenPremium={() => setPremiumOpen(true)} />}
           <div className="flex min-w-0 flex-1 flex-col overflow-hidden pt-[env(safe-area-inset-top)] md:pt-0">
             {/* zen mode folds the chrome away so only the ocean and the
                 countdown remain — a slow collapse, not a hard cut */}

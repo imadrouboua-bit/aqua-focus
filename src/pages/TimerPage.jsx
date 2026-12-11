@@ -167,7 +167,7 @@ export default function TimerPage() {
   const aqua = useAqua()
   const { t, lang } = useI18n()
   const { zen, setZen } = useZen()
-  const { setLocked } = useLockdown()
+  const { setLocked, setDiving } = useLockdown()
   const [modeId, setModeId] = useState('focus')
   const mode = MODES.find((m) => m.id === modeId)
   const [remaining, setRemaining] = useState(MODES[0].minutes * 60)
@@ -326,6 +326,13 @@ export default function TimerPage() {
     setLocked(guarding)
     return () => setLocked(false)
   }, [guarding, setLocked])
+
+  // tell the app shell when the timer owns the screen — a running countdown
+  // (any mode) or an armed Deep Dive keeps the sidebar quiet
+  useEffect(() => {
+    setDiving(running || deepArmed)
+    return () => setDiving(false)
+  }, [running, deepArmed, setDiving])
 
   /**
    * The user switched tabs / apps mid-dive. We cannot stop them leaving the

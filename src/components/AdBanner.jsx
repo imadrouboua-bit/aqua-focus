@@ -9,7 +9,7 @@ import { useI18n } from '../hooks/useI18n'
  * the lifetime tier. `children` swaps in a real ad unit later — the reserved
  * frame keeps the layout stable whatever lands inside the slot.
  */
-export default function AdBanner({ variant = 'bar', slot, onUpgrade, children }) {
+export default function AdBanner({ variant = 'bar', slot, onUpgrade, className = '', children }) {
   const { premium } = useAqua()
   const { t } = useI18n()
   if (premium) return null
@@ -30,7 +30,10 @@ export default function AdBanner({ variant = 'bar', slot, onUpgrade, children })
       <div
         data-ad-slot={slot || 'session-complete'}
         aria-label={t('ad.sponsored')}
-        className="anim-fadeup relative mt-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5"
+        className={[
+          'anim-fadeup relative mt-4 shrink-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5',
+          className,
+        ].join(' ')}
       >
         <span className="absolute end-3 top-3 rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.14em] text-cyan-50/35">
           {t('ad.label')}
@@ -61,7 +64,10 @@ export default function AdBanner({ variant = 'bar', slot, onUpgrade, children })
     <div
       data-ad-slot={slot || 'dashboard-bottom'}
       aria-label={t('ad.sponsored')}
-      className="mt-4 flex min-h-[2.75rem] w-full items-center gap-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] px-3 py-2"
+      className={[
+        'mt-4 flex min-h-[2.75rem] w-full shrink-0 items-center gap-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] px-3 py-2',
+        className,
+      ].join(' ')}
     >
       <span className="shrink-0 rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.14em] text-cyan-50/35">
         {t('ad.label')}

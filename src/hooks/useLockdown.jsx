@@ -14,6 +14,9 @@ const LockdownContext = createContext(null)
 
 export function LockdownProvider({ children }) {
   const [locked, setLocked] = useState(false)
+  // broader signal for the chrome: a focus dive is running, or Deep Dive
+  // strict mode is armed — surfaces that must stay quiet (ads) watch this
+  const [diving, setDiving] = useState(false)
   const [notice, setNotice] = useState(null)
   const seq = useRef(0)
 
@@ -25,8 +28,8 @@ export function LockdownProvider({ children }) {
   const clear = useCallback(() => setNotice(null), [])
 
   const value = useMemo(
-    () => ({ locked, setLocked, notice, flash, clear }),
-    [locked, notice, flash, clear]
+    () => ({ locked, setLocked, diving, setDiving, notice, flash, clear }),
+    [locked, diving, notice, flash, clear]
   )
 
   return <LockdownContext.Provider value={value}>{children}</LockdownContext.Provider>
